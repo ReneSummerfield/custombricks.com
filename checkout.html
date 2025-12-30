@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - CustomBricks.com</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav>
+            <a href="index.html" class="logo">CustomBricks.com</a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="design.html">AI Design</a></li>
+                <li><a href="how-it-works.html">How It Works</a></li>
+                <li><a href="about.html">About</a></li>
+            </ul>
+            <a href="cart.html" class="cta-button">Cart</a>
+        </nav>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <h1>Checkout</h1>
+        <p>Complete your order for custom LEGO bricks</p>
+    </section>
+
+    <!-- Checkout Section -->
+    <section class="products">
+        <div class="container">
+            <div class="checkout-container">
+                <!-- Order Summary -->
+                <div class="checkout-summary">
+                    <h2>Order Summary</h2>
+                    <div id="orderItems"></div>
+                    <div class="summary-breakdown">
+                        <div class="summary-row">
+                            <span>Subtotal:</span>
+                            <span id="checkoutSubtotal">$0.00</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>Shipping:</span>
+                            <span id="checkoutShipping">$0.00</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>Tax:</span>
+                            <span id="checkoutTax">$0.00</span>
+                        </div>
+                        <div class="summary-row total">
+                            <span>Total:</span>
+                            <span id="checkoutTotal">$0.00</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Checkout Form -->
+                <div class="checkout-form-container">
+                    <form id="checkoutForm" class="checkout-form">
+                        <h2>Shipping Information</h2>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="firstName">First Name *</label>
+                                <input type="text" id="firstName" name="firstName" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="lastName">Last Name *</label>
+                                <input type="text" id="lastName" name="lastName" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email Address *</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone Number *</label>
+                            <input type="tel" id="phone" name="phone" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="address">Street Address *</label>
+                            <input type="text" id="address" name="address" required>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="city">City *</label>
+                                <input type="text" id="city" name="city" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="state">State/Province *</label>
+                                <input type="text" id="state" name="state" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="zip">ZIP/Postal Code *</label>
+                                <input type="text" id="zip" name="zip" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="country">Country *</label>
+                            <select id="country" name="country" required>
+                                <option value="">Select Country</option>
+                                <option value="US">United States</option>
+                                <option value="CA">Canada</option>
+                                <option value="GB">United Kingdom</option>
+                                <option value="AU">Australia</option>
+                                <option value="DE">Germany</option>
+                                <option value="FR">France</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+
+                        <h2 style="margin-top: 2rem;">Payment Information</h2>
+                        <div class="payment-methods">
+                            <div class="payment-method active" data-method="card">
+                                <input type="radio" name="paymentMethod" id="cardPayment" value="card" checked>
+                                <label for="cardPayment">💳 Credit/Debit Card</label>
+                            </div>
+                            <div class="payment-method" data-method="paypal">
+                                <input type="radio" name="paymentMethod" id="paypalPayment" value="paypal">
+                                <label for="paypalPayment">🅿️ PayPal</label>
+                            </div>
+                        </div>
+
+                        <div id="cardPaymentForm">
+                            <div class="form-group">
+                                <label for="cardNumber">Card Number *</label>
+                                <input type="text" id="cardNumber" name="cardNumber" placeholder="1234 5678 9012 3456" maxlength="19" required>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="expiry">Expiry Date *</label>
+                                    <input type="text" id="expiry" name="expiry" placeholder="MM/YY" maxlength="5" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="cvv">CVV *</label>
+                                    <input type="text" id="cvv" name="cvv" placeholder="123" maxlength="4" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="cardName">Name on Card *</label>
+                                <input type="text" id="cardName" name="cardName" required>
+                            </div>
+                        </div>
+
+                        <div id="paypalPaymentForm" style="display: none;">
+                            <div class="paypal-info">
+                                <p>You will be redirected to PayPal to complete your payment after clicking "Place Order".</p>
+                            </div>
+                        </div>
+
+                        <div class="form-group checkbox-group">
+                            <input type="checkbox" id="terms" name="terms" required>
+                            <label for="terms">I agree to the <a href="#">Terms and Conditions</a> and <a href="#">Privacy Policy</a> *</label>
+                        </div>
+
+                        <button type="submit" class="cta-button" style="width: 100%; padding: 1.2rem; font-size: 1.2rem; margin-top: 1rem;">
+                            Place Order
+                        </button>
+                        <a href="cart.html" class="btn-secondary" style="display: block; text-align: center; margin-top: 1rem; padding: 1rem;">← Back to Cart</a>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>CustomBricks.com</h3>
+                <p>Your trusted partner for custom LEGO-compatible bricks. Building dreams, one LEGO brick at a time.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <a href="index.html">Home</a>
+                <a href="design.html">AI Design</a>
+                <a href="how-it-works.html">How It Works</a>
+                <a href="about.html">About</a>
+            </div>
+            <div class="footer-section">
+                <h3>Contact Us</h3>
+                <p>Email: info@custombricks.com</p>
+                <p>Phone: 1-800-CUSTOM-BRICKS</p>
+                <p>Hours: Mon-Fri 9AM-6PM EST</p>
+            </div>
+            <div class="footer-section">
+                <h3>Follow Us</h3>
+                <a href="#">Facebook</a>
+                <a href="#">Instagram</a>
+                <a href="#">Twitter</a>
+                <a href="#">LinkedIn</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 CustomBricks.com. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Load cart data
+        const cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+        // Display order items
+        function displayOrderItems() {
+            const orderItems = document.getElementById('orderItems');
+            if (cart.length === 0) {
+                window.location.href = 'cart.html';
+                return;
+            }
+
+            orderItems.innerHTML = cart.map(item => `
+                <div class="order-item">
+                    <div class="order-item-preview">
+                        <div class="brick-face" style="background-color: ${item.color}; color: ${item.color === '#FFFFFF' || item.color === '#FFD700' ? '#333' : '#fff'}; width: 60px; height: 40px; border-radius: 3px; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 5px rgba(0,0,0,0.2); font-size: 0.7rem;">
+                            ${item.text ? `<div style="font-weight: bold;">${item.text}</div>` : ''}
+                            ${item.logo ? '<div style="font-size: 0.6rem;">📐</div>' : ''}
+                        </div>
+                    </div>
+                    <div class="order-item-info">
+                        <p><strong>Custom LEGO Brick</strong> - ${item.size}</p>
+                        <p style="color: #666; font-size: 0.9rem;">Quantity: ${item.quantity || 1}</p>
+                    </div>
+                    <div class="order-item-price">$${(item.price * (item.quantity || 1)).toFixed(2)}</div>
+                </div>
+            `).join('');
+
+            // Calculate totals
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * (item.quantity || 1)), 0);
+            const shipping = subtotal > 50 ? 0 : 8.99;
+            const tax = subtotal * 0.08;
+            const total = subtotal + shipping + tax;
+
+            document.getElementById('checkoutSubtotal').textContent = `$${subtotal.toFixed(2)}`;
+            document.getElementById('checkoutShipping').textContent = shipping > 0 ? `$${shipping.toFixed(2)}` : 'Free';
+            document.getElementById('checkoutTax').textContent = `$${tax.toFixed(2)}`;
+            document.getElementById('checkoutTotal').textContent = `$${total.toFixed(2)}`;
+        }
+
+        // Payment method toggle
+        document.querySelectorAll('input[name="paymentMethod"]').forEach(radio => {
+            radio.addEventListener('change', (e) => {
+                const method = e.target.value;
+                document.getElementById('cardPaymentForm').style.display = method === 'card' ? 'block' : 'none';
+                document.getElementById('paypalPaymentForm').style.display = method === 'paypal' ? 'block' : 'none';
+            });
+        });
+
+        // Format card number
+        document.getElementById('cardNumber').addEventListener('input', (e) => {
+            let value = e.target.value.replace(/\s/g, '');
+            let formattedValue = value.match(/.{1,4}/g)?.join(' ') || value;
+            e.target.value = formattedValue;
+        });
+
+        // Format expiry date
+        document.getElementById('expiry').addEventListener('input', (e) => {
+            let value = e.target.value.replace(/\D/g, '');
+            if (value.length >= 2) {
+                value = value.substring(0, 2) + '/' + value.substring(2, 4);
+            }
+            e.target.value = value;
+        });
+
+        // Form submission
+        document.getElementById('checkoutForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            if (cart.length === 0) {
+                alert('Your cart is empty!');
+                return;
+            }
+
+            // Simulate payment processing
+            const submitButton = e.target.querySelector('button[type="submit"]');
+            submitButton.disabled = true;
+            submitButton.textContent = 'Processing...';
+
+            setTimeout(() => {
+                // Get current user
+                const currentUser = JSON.parse(localStorage.getItem('currentUser') || 'null');
+                
+                // Save order
+                if (currentUser) {
+                    const orders = JSON.parse(localStorage.getItem('orders') || '[]');
+                    const subtotal = cart.reduce((sum, item) => sum + (item.price * (item.quantity || 1)), 0);
+                    const shipping = subtotal > 50 ? 0 : 8.99;
+                    const tax = subtotal * 0.08;
+                    const total = subtotal + shipping + tax;
+                    
+                    const newOrder = {
+                        id: 'ORD-' + Date.now(),
+                        userId: currentUser.id,
+                        date: new Date().toISOString(),
+                        items: cart,
+                        subtotal: subtotal,
+                        shipping: shipping,
+                        tax: tax,
+                        total: total,
+                        status: 'processing'
+                    };
+                    
+                    orders.push(newOrder);
+                    localStorage.setItem('orders', JSON.stringify(orders));
+                }
+                
+                // Clear cart
+                localStorage.removeItem('cart');
+                
+                // Show success message
+                alert('Order placed successfully! Thank you for your purchase. You will receive a confirmation email shortly.');
+                
+                // Redirect to account page if logged in, otherwise home
+                if (currentUser) {
+                    window.location.href = 'account.html';
+                } else {
+                    window.location.href = 'index.html';
+                }
+            }, 2000);
+        });
+
+        // Initialize
+        displayOrderItems();
+    </script>
+</body>
+</html>
+

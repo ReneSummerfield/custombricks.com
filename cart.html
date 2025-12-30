@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart - CustomBricks.com</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav>
+            <a href="index.html" class="logo">CustomBricks.com</a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="design.html">AI Design</a></li>
+                <li><a href="how-it-works.html">How It Works</a></li>
+                <li><a href="about.html">About</a></li>
+            </ul>
+            <a href="cart.html" class="cta-button">Cart (<span id="cartCount">0</span>)</a>
+        </nav>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <h1>Shopping Cart</h1>
+        <p>Review your custom LEGO brick order</p>
+    </section>
+
+    <!-- Cart Section -->
+    <section class="products">
+        <div class="container">
+            <div id="cartItems" class="cart-items">
+                <!-- Cart items will be dynamically added here -->
+                <div class="empty-cart">
+                    <div class="empty-cart-icon">🛒</div>
+                    <h2>Your cart is empty</h2>
+                    <p>Start designing your custom LEGO bricks to add them to your cart.</p>
+                    <a href="design.html" class="btn-primary">Start Designing</a>
+                </div>
+            </div>
+
+            <div class="cart-summary" id="cartSummary" style="display: none;">
+                <div class="summary-card">
+                    <h2>Order Summary</h2>
+                    <div class="summary-row">
+                        <span>Subtotal:</span>
+                        <span id="subtotal">$0.00</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Shipping:</span>
+                        <span id="shipping">$0.00</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Tax:</span>
+                        <span id="tax">$0.00</span>
+                    </div>
+                    <div class="summary-row total">
+                        <span>Total:</span>
+                        <span id="total">$0.00</span>
+                    </div>
+                    <button id="checkoutButton" class="cta-button" style="width: 100%; margin-top: 1.5rem; padding: 1rem; font-size: 1.1rem;">Proceed to Checkout</button>
+                    <a href="design.html" class="btn-secondary" style="display: block; text-align: center; margin-top: 1rem; padding: 1rem;">Continue Shopping</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>CustomBricks.com</h3>
+                <p>Your trusted partner for custom LEGO-compatible bricks. Building dreams, one LEGO brick at a time.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <a href="index.html">Home</a>
+                <a href="design.html">AI Design</a>
+                <a href="how-it-works.html">How It Works</a>
+                <a href="about.html">About</a>
+            </div>
+            <div class="footer-section">
+                <h3>Contact Us</h3>
+                <p>Email: info@custombricks.com</p>
+                <p>Phone: 1-800-CUSTOM-BRICKS</p>
+                <p>Hours: Mon-Fri 9AM-6PM EST</p>
+            </div>
+            <div class="footer-section">
+                <h3>Follow Us</h3>
+                <a href="#">Facebook</a>
+                <a href="#">Instagram</a>
+                <a href="#">Twitter</a>
+                <a href="#">LinkedIn</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 CustomBricks.com. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Cart functionality
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+        function updateCartDisplay() {
+            const cartItems = document.getElementById('cartItems');
+            const cartSummary = document.getElementById('cartSummary');
+            const cartCount = document.getElementById('cartCount');
+            
+            cartCount.textContent = cart.length;
+
+            if (cart.length === 0) {
+                cartItems.innerHTML = `
+                    <div class="empty-cart">
+                        <div class="empty-cart-icon">🛒</div>
+                        <h2>Your cart is empty</h2>
+                        <p>Start designing your custom LEGO bricks to add them to your cart.</p>
+                        <a href="design.html" class="btn-primary">Start Designing</a>
+                    </div>
+                `;
+                cartSummary.style.display = 'none';
+                return;
+            }
+
+            cartSummary.style.display = 'block';
+            cartItems.innerHTML = cart.map((item, index) => `
+                <div class="cart-item">
+                    <div class="cart-item-preview">
+                        <div class="brick-face" style="background-color: ${item.color}; color: ${item.color === '#FFFFFF' || item.color === '#FFD700' ? '#333' : '#fff'}; width: 120px; height: 80px; border-radius: 5px; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 10px rgba(0,0,0,0.2);">
+                            ${item.text ? `<div style="font-weight: bold; text-shadow: 2px 2px 4px rgba(0,0,0,0.3);">${item.text}</div>` : ''}
+                            ${item.logo ? '<div style="font-size: 0.8rem; padding: 0.5rem; background: rgba(255,255,255,0.2); border-radius: 5px;">📐 LOGO</div>' : ''}
+                        </div>
+                    </div>
+                    <div class="cart-item-details">
+                        <h3>Custom LEGO Brick</h3>
+                        <p><strong>Size:</strong> ${item.size}</p>
+                        <p><strong>Color:</strong> <span style="display: inline-block; width: 20px; height: 20px; background-color: ${item.color}; border: 1px solid #ddd; border-radius: 3px; vertical-align: middle; margin-left: 5px;"></span></p>
+                        ${item.text ? `<p><strong>Text:</strong> "${item.text}"</p>` : ''}
+                        ${item.logo ? '<p><strong>Logo:</strong> Included</p>' : ''}
+                        ${item.pattern ? `<p><strong>Pattern:</strong> ${item.pattern}</p>` : ''}
+                    </div>
+                    <div class="cart-item-quantity">
+                        <label>Quantity:</label>
+                        <input type="number" min="1" value="${item.quantity || 1}" data-index="${index}" class="quantity-input">
+                    </div>
+                    <div class="cart-item-price">
+                        <span class="item-price">$${(item.price * (item.quantity || 1)).toFixed(2)}</span>
+                    </div>
+                    <div class="cart-item-remove">
+                        <button class="remove-button" data-index="${index}">✕</button>
+                    </div>
+                </div>
+            `).join('');
+
+            // Calculate totals
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * (item.quantity || 1)), 0);
+            const shipping = subtotal > 0 ? (subtotal > 50 ? 0 : 8.99) : 0;
+            const tax = subtotal * 0.08;
+            const total = subtotal + shipping + tax;
+
+            document.getElementById('subtotal').textContent = `$${subtotal.toFixed(2)}`;
+            document.getElementById('shipping').textContent = shipping > 0 ? `$${shipping.toFixed(2)}` : 'Free';
+            document.getElementById('tax').textContent = `$${tax.toFixed(2)}`;
+            document.getElementById('total').textContent = `$${total.toFixed(2)}`;
+
+            // Add event listeners
+            document.querySelectorAll('.quantity-input').forEach(input => {
+                input.addEventListener('change', (e) => {
+                    const index = parseInt(e.target.dataset.index);
+                    cart[index].quantity = parseInt(e.target.value) || 1;
+                    localStorage.setItem('cart', JSON.stringify(cart));
+                    updateCartDisplay();
+                });
+            });
+
+            document.querySelectorAll('.remove-button').forEach(button => {
+                button.addEventListener('click', (e) => {
+                    const index = parseInt(e.target.dataset.index);
+                    cart.splice(index, 1);
+                    localStorage.setItem('cart', JSON.stringify(cart));
+                    updateCartDisplay();
+                });
+            });
+        }
+
+        document.getElementById('checkoutButton').addEventListener('click', () => {
+            if (cart.length === 0) {
+                alert('Your cart is empty!');
+                return;
+            }
+            window.location.href = 'checkout.html';
+        });
+
+        // Initialize cart display
+        updateCartDisplay();
+    </script>
+</body>
+</html>
+

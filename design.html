@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Design Studio - CustomBricks.com</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav>
+            <a href="index.html" class="logo">CustomBricks.com</a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="design.html">AI Design</a></li>
+                <li><a href="how-it-works.html">How It Works</a></li>
+                <li><a href="about.html">About</a></li>
+            </ul>
+            <a href="cart.html" class="cta-button">Cart</a>
+        </nav>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <h1>AI Design Studio</h1>
+        <p>Describe your vision and watch AI create your custom LEGO brick design</p>
+    </section>
+
+    <!-- AI Design Interface -->
+    <section class="products">
+        <div class="container">
+            <div class="ai-design-container">
+                <!-- Chat Interface -->
+                <div class="ai-chat-panel">
+                    <div class="chat-header">
+                        <h2>🤖 AI Design Assistant</h2>
+                        <p>Tell me what you'd like on your custom LEGO brick</p>
+                    </div>
+                    <div class="chat-messages" id="chatMessages">
+                        <div class="message ai-message">
+                            <div class="message-content">
+                                <strong>AI Assistant:</strong> Hi! I'm here to help you design your custom LEGO brick. 
+                                Describe what you'd like - it could be a logo, text, pattern, or any design idea. 
+                                For example: "A red LEGO brick with my company logo" or "A blue LEGO brick with white stars".
+                            </div>
+                        </div>
+                    </div>
+                    <div class="chat-input-area">
+                        <textarea 
+                            id="userInput" 
+                            placeholder="Describe your custom brick design... (e.g., 'A red brick with a white company logo in the center')"
+                            rows="3"
+                        ></textarea>
+                        <button id="sendButton" class="cta-button">Generate Design</button>
+                    </div>
+                    <div class="quick-suggestions">
+                        <p><strong>Quick Ideas:</strong></p>
+                        <div class="suggestion-chips">
+                        <button class="suggestion-chip" data-suggestion="A red LEGO brick with white text saying 'CUSTOM'">Red LEGO brick with white text</button>
+                        <button class="suggestion-chip" data-suggestion="A blue LEGO brick with yellow stars pattern">Blue LEGO brick with stars</button>
+                        <button class="suggestion-chip" data-suggestion="A green LEGO brick with a company logo in the center">Green LEGO brick with logo</button>
+                        <button class="suggestion-chip" data-suggestion="A black LEGO brick with gold geometric patterns">Black LEGO brick with gold patterns</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Preview Panel -->
+                <div class="preview-panel">
+                    <div class="preview-header">
+                        <h2>Design Preview</h2>
+                        <button id="resetButton" class="btn-secondary" style="padding: 0.5rem 1rem; font-size: 0.9rem;">Reset</button>
+                    </div>
+                    <div class="brick-preview" id="brickPreview">
+                        <div class="brick-display">
+                            <div class="brick-container">
+                                <div class="brick-face" id="brickFace">
+                                    <div class="brick-placeholder">
+                                        <p>Your design will appear here</p>
+                                        <span class="brick-icon">🧱</span>
+                                    </div>
+                                </div>
+                                <div class="brick-bottom" id="brickBottom"></div>
+                            </div>
+                        </div>
+                        <div class="preview-controls">
+                            <div class="control-group">
+                                <label>Brick Size:</label>
+                                <select id="brickSize">
+                                    <option value="1x1">1x1</option>
+                                    <option value="2x2">2x2</option>
+                                    <option value="2x4" selected>2x4</option>
+                                    <option value="4x4">4x4</option>
+                                </select>
+                            </div>
+                            <div class="control-group">
+                                <label>Base Color:</label>
+                                <input type="color" id="baseColor" value="#E60012">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="design-specs" id="designSpecs">
+                        <h3>Design Specifications</h3>
+                        <div id="specsContent">
+                            <p>No design generated yet. Start a conversation with the AI to create your design!</p>
+                        </div>
+                    </div>
+                    <div class="action-buttons">
+                        <button id="refineButton" class="btn-secondary" disabled>Refine Design</button>
+                        <button id="saveButton" class="cta-button" disabled>Save & Order</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works (Quick) -->
+    <section class="features">
+        <div class="container">
+            <h2 class="section-title">How AI Design Works</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">💬</div>
+                    <h3>1. Describe Your Idea</h3>
+                    <p>Simply tell our AI what you want on your LEGO brick - colors, text, logos, patterns, or any design element.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🎨</div>
+                    <h3>2. AI Creates Design</h3>
+                    <p>Our AI instantly generates a visual preview of your custom LEGO brick design based on your description.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">✨</div>
+                    <h3>3. Refine & Customize</h3>
+                    <p>Adjust colors, sizes, and details. Ask the AI to make changes until it's perfect.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📦</div>
+                    <h3>4. Order Your LEGO Bricks</h3>
+                    <p>Once you're happy with the design, save it and proceed to order your custom LEGO bricks.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>CustomBricks.com</h3>
+                <p>Your trusted partner for custom LEGO-compatible bricks. Building dreams, one brick at a time.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <a href="index.html">Home</a>
+                <a href="design.html">AI Design</a>
+                <a href="how-it-works.html">How It Works</a>
+                <a href="about.html">About</a>
+            </div>
+            <div class="footer-section">
+                <h3>Contact Us</h3>
+                <p>Email: info@custombricks.com</p>
+                <p>Phone: 1-800-CUSTOM-BRICKS</p>
+                <p>Hours: Mon-Fri 9AM-6PM EST</p>
+            </div>
+            <div class="footer-section">
+                <h3>Follow Us</h3>
+                <a href="#">Facebook</a>
+                <a href="#">Instagram</a>
+                <a href="#">Twitter</a>
+                <a href="#">LinkedIn</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 CustomBricks.com. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Check for design to load from account
+        const loadDesignData = localStorage.getItem('loadDesign');
+        if (loadDesignData) {
+            const design = JSON.parse(loadDesignData);
+            localStorage.removeItem('loadDesign');
+            // Will load after page is ready
+            window.addEventListener('DOMContentLoaded', () => {
+                setTimeout(() => {
+                    const brickFace = document.getElementById('brickFace');
+                    const brickSize = document.getElementById('brickSize');
+                    const baseColor = document.getElementById('baseColor');
+                    const refineButton = document.getElementById('refineButton');
+                    const saveButton = document.getElementById('saveButton');
+                    const specsContent = document.getElementById('specsContent');
+                    
+                    if (brickFace && design) {
+                        updatePreview(design.color, design.text, design.textColor || '#FFFFFF', design.pattern, design.logo, design.secondaryColor);
+                        updateSpecs('', design.color, design.text, design.pattern, design.logo);
+                        if (brickSize) brickSize.value = design.size || '2x4';
+                        if (baseColor) baseColor.value = design.color;
+                        if (refineButton) refineButton.disabled = false;
+                        if (saveButton) saveButton.disabled = false;
+                        addMessage(`Loaded design: ${design.name || 'Untitled Design'}`, false);
+                    }
+                }, 500);
+            });
+        }
+
+        const chatMessages = document.getElementById('chatMessages');
+        const userInput = document.getElementById('userInput');
+        const sendButton = document.getElementById('sendButton');
+        const brickPreview = document.getElementById('brickPreview');
+        const brickFace = document.getElementById('brickFace');
+        const designSpecs = document.getElementById('designSpecs');
+        const specsContent = document.getElementById('specsContent');
+        const refineButton = document.getElementById('refineButton');
+        const saveButton = document.getElementById('saveButton');
+        const resetButton = document.getElementById('resetButton');
+        const brickSize = document.getElementById('brickSize');
+        const baseColor = document.getElementById('baseColor');
+        const suggestionChips = document.querySelectorAll('.suggestion-chip');
+
+        let currentDesign = null;
+
+        // Add message to chat
+        function addMessage(text, isUser = false) {
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${isUser ? 'user-message' : 'ai-message'}`;
+            messageDiv.innerHTML = `<div class="message-content">${isUser ? '<strong>You:</strong> ' : '<strong>AI Assistant:</strong> '}${text}</div>`;
+            chatMessages.appendChild(messageDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        // Generate design based on description
+        function generateDesign(description) {
+            // Simulate AI processing
+            addMessage('Generating your design...', false);
+            
+            setTimeout(() => {
+                // Parse description to extract design elements
+                const lowerDesc = description.toLowerCase();
+                let color = '#E60012'; // default red
+                let text = '';
+                let textColor = '#FFFFFF';
+                let pattern = '';
+                let logo = false;
+                let secondaryColor = null;
+
+                // Enhanced color extraction
+                const colorMap = {
+                    'red': '#E60012', 'blue': '#0066CC', 'green': '#00A859',
+                    'yellow': '#FFD700', 'black': '#1A1A1A', 'white': '#FFFFFF',
+                    'orange': '#FF6B00', 'purple': '#7B2CBF', 'pink': '#FF6B9D',
+                    'brown': '#8B4513', 'gray': '#808080', 'grey': '#808080',
+                    'cyan': '#00CED1', 'lime': '#32CD32', 'navy': '#000080'
+                };
+
+                for (const [colorName, colorCode] of Object.entries(colorMap)) {
+                    if (lowerDesc.includes(colorName)) {
+                        if (!color || color === '#E60012') {
+                            color = colorCode;
+                        } else {
+                            secondaryColor = colorCode;
+                        }
+                    }
+                }
+
+                // Extract text with better parsing
+                const textPatterns = [
+                    /text saying ['"]([^'"]+)['"]/i,
+                    /text: ['"]([^'"]+)['"]/i,
+                    /saying ['"]([^'"]+)['"]/i,
+                    /with ['"]([^'"]+)['"]/i,
+                    /text ['"]([^'"]+)['"]/i,
+                    /(?:text|saying|with|that says) (?:the )?['"]?([A-Z][^'"]{1,20})['"]?/i
+                ];
+
+                for (const pattern of textPatterns) {
+                    const match = description.match(pattern);
+                    if (match && match[1]) {
+                        text = match[1].trim();
+                        break;
+                    }
+                }
+
+                if (!text) {
+                    if (lowerDesc.includes('custom')) text = 'CUSTOM';
+                    else if (lowerDesc.includes('logo') || lowerDesc.includes('company')) text = '';
+                }
+
+                // Extract text color
+                if (lowerDesc.includes('white text') || lowerDesc.includes('text in white')) textColor = '#FFFFFF';
+                else if (lowerDesc.includes('black text') || lowerDesc.includes('text in black')) textColor = '#000000';
+                else if (lowerDesc.includes('yellow text') || lowerDesc.includes('text in yellow')) textColor = '#FFD700';
+                else if (lowerDesc.includes('gold text') || lowerDesc.includes('text in gold')) textColor = '#FFD700';
+                else {
+                    // Auto-contrast text color
+                    textColor = (color === '#FFFFFF' || color === '#FFD700') ? '#333' : '#fff';
+                }
+
+                // Check for logo
+                if (lowerDesc.includes('logo') || lowerDesc.includes('company logo') || lowerDesc.includes('brand')) {
+                    logo = true;
+                }
+
+                // Enhanced pattern detection
+                if (lowerDesc.includes('star')) pattern = 'stars';
+                else if (lowerDesc.includes('geometric') || lowerDesc.includes('triangle') || lowerDesc.includes('diamond')) pattern = 'geometric';
+                else if (lowerDesc.includes('stripe') || lowerDesc.includes('line')) pattern = 'stripes';
+                else if (lowerDesc.includes('dot') || lowerDesc.includes('polka')) pattern = 'dots';
+                else if (lowerDesc.includes('checker') || lowerDesc.includes('grid')) pattern = 'checker';
+                else if (lowerDesc.includes('wave') || lowerDesc.includes('curved')) pattern = 'waves';
+
+                // Update preview
+                updatePreview(color, text, textColor, pattern, logo, secondaryColor);
+                
+                // Update specs
+                updateSpecs(description, color, text, pattern, logo);
+                
+                // Enable buttons
+                refineButton.disabled = false;
+                saveButton.disabled = false;
+                
+                const colorName = Object.keys(colorMap).find(k => colorMap[k] === color) || 'red';
+                addMessage(`I've created your design! I've used ${colorName} as the base color${text ? ` with "${text}" in ${textColor === '#FFFFFF' ? 'white' : textColor === '#000000' ? 'black' : 'gold'} text` : ''}${logo ? ' and added a logo placeholder' : ''}${pattern ? ` with a ${pattern} pattern` : ''}. You can refine it further or proceed to order!`, false);
+            }, 1500);
+        }
+
+        // Update preview with enhanced visualization
+        function updatePreview(color, text, textColor, pattern, logo, secondaryColor) {
+            const brickBottom = document.getElementById('brickBottom');
+            const darkColor = adjustBrightness(color, -20);
+            
+            // Set CSS custom properties for dynamic styling
+            brickFace.style.setProperty('--brick-color', color);
+            brickFace.style.setProperty('--brick-color-dark', darkColor);
+            
+            // Set base color with realistic plastic texture
+            brickFace.style.background = `var(--brick-color)`;
+            brickFace.style.color = color; // For studs to inherit
+            
+            // Update stud colors
+            const studs = brickFace.querySelectorAll('.lego-stud');
+            studs.forEach(stud => {
+                stud.style.setProperty('--stud-color', color);
+                stud.style.setProperty('--stud-color-dark', darkColor);
+            });
+            
+            // Update bottom color
+            if (brickBottom) {
+                brickBottom.style.setProperty('--brick-color-dark', darkColor);
+                brickBottom.style.backgroundColor = darkColor;
+            }
+            
+            // Update bottom view with tubes
+            const tubeCount = brickSize.value === '2x4' ? 3 : brickSize.value === '4x4' ? 6 : brickSize.value === '2x2' ? 1 : 1;
+            let tubesHtml = '';
+            for (let i = 0; i < tubeCount; i++) {
+                tubesHtml += '<div class="lego-tube"></div>';
+            }
+            brickBottom.innerHTML = '<div class="brick-tubes">' + tubesHtml + '</div>';
+            brickBottom.style.backgroundColor = adjustBrightness(color, -10);
+            
+            // Create LEGO brick appearance with realistic studs
+            const studCount = brickSize.value === '2x4' ? 4 : brickSize.value === '4x4' ? 8 : brickSize.value === '2x2' ? 2 : 1;
+            let studsHtml = '';
+            for (let i = 0; i < studCount; i++) {
+                studsHtml += `<div class="lego-stud" style="--stud-color: ${color}; --stud-color-dark: ${darkColor};"></div>`;
+            }
+            let content = '<div class="lego-studs">' + studsHtml + '</div>';
+            
+            // Add pattern background if specified (layered on top of base)
+            let patternBg = '';
+            if (pattern === 'stripes') {
+                const stripeColor = secondaryColor || (textColor === '#FFFFFF' ? 'rgba(255,255,255,0.4)' : 'rgba(0,0,0,0.4)');
+                patternBg = `repeating-linear-gradient(
+                    45deg,
+                    transparent,
+                    transparent 12px,
+                    ${stripeColor} 12px,
+                    ${stripeColor} 24px
+                )`;
+            } else if (pattern === 'dots') {
+                const dotColor = secondaryColor || (textColor === '#FFFFFF' ? 'rgba(255,255,255,0.5)' : 'rgba(0,0,0,0.5)');
+                patternBg = `radial-gradient(circle, ${dotColor} 2.5px, transparent 2.5px)`;
+                brickFace.style.backgroundSize = '24px 24px, 100% 100%';
+            } else if (pattern === 'checker') {
+                const checkerColor = secondaryColor || (textColor === '#FFFFFF' ? 'rgba(255,255,255,0.4)' : 'rgba(0,0,0,0.4)');
+                patternBg = `linear-gradient(45deg, ${checkerColor} 25%, transparent 25%),
+                    linear-gradient(-45deg, ${checkerColor} 25%, transparent 25%),
+                    linear-gradient(45deg, transparent 75%, ${checkerColor} 75%),
+                    linear-gradient(-45deg, transparent 75%, ${checkerColor} 75%)`;
+                brickFace.style.backgroundSize = '24px 24px, 100% 100%';
+                brickFace.style.backgroundPosition = '0 0, 0 12px, 12px -12px, -12px 0px';
+            } else if (pattern === 'waves') {
+                const waveColor = secondaryColor || (textColor === '#FFFFFF' ? 'rgba(255,255,255,0.3)' : 'rgba(0,0,0,0.3)');
+                patternBg = `repeating-linear-gradient(
+                    0deg,
+                    transparent 0px,
+                    ${waveColor} 3px,
+                    transparent 6px
+                )`;
+            }
+            
+            if (patternBg) {
+                brickFace.style.backgroundImage = patternBg + (brickFace.style.backgroundImage ? ', ' + brickFace.style.backgroundImage : '');
+            }
+            
+            // Add main content with better styling
+            if (logo) {
+                content += '<div class="logo-placeholder" style="color: ' + textColor + '; text-shadow: 1px 1px 3px rgba(0,0,0,0.5);">📐<br><span style="font-size: 0.7em; letter-spacing: 2px;">LOGO</span></div>';
+            } else if (text) {
+                const shadowColor = textColor === '#FFFFFF' ? 'rgba(0,0,0,0.7)' : 'rgba(0,0,0,0.4)';
+                content += `<div class="brick-text" style="color: ${textColor}; text-shadow: 2px 2px 4px ${shadowColor}, 0 0 8px ${shadowColor}; font-weight: 700; letter-spacing: 1px;">${text}</div>`;
+            }
+            
+            // Add pattern overlays
+            if (pattern === 'stars') {
+                const starColor = textColor === '#FFFFFF' ? textColor : '#FFD700';
+                content += '<div class="pattern-stars" style="color: ' + starColor + '; text-shadow: 0 0 4px rgba(0,0,0,0.5);">⭐ ⭐ ⭐</div>';
+            } else if (pattern === 'geometric') {
+                content += '<div class="pattern-geometric" style="color: ' + (secondaryColor || textColor) + '; text-shadow: 1px 1px 2px rgba(0,0,0,0.5);">◢ ◣ ◤ ◥</div>';
+            }
+            
+            brickFace.innerHTML = content;
+            currentDesign = { color, text, textColor, pattern, logo, secondaryColor };
+        }
+
+        // Helper function to adjust color brightness
+        function adjustBrightness(color, percent) {
+            const num = parseInt(color.replace("#",""), 16);
+            const amt = Math.round(2.55 * percent);
+            const R = Math.min(255, Math.max(0, (num >> 16) + amt));
+            const G = Math.min(255, Math.max(0, ((num >> 8) & 0x00FF) + amt));
+            const B = Math.min(255, Math.max(0, (num & 0x0000FF) + amt));
+            return "#" + (0x1000000 + R * 0x10000 + G * 0x100 + B).toString(16).slice(1);
+        }
+
+        // Update specifications
+        function updateSpecs(description, color, text, pattern, logo) {
+            const colorName = color === '#E60012' ? 'Red' : color === '#0066CC' ? 'Blue' : color === '#00A859' ? 'Green' : color === '#FFD700' ? 'Yellow' : color === '#1A1A1A' ? 'Black' : 'White';
+            
+            specsContent.innerHTML = `
+                <p><strong>Base Color:</strong> ${colorName}</p>
+                ${text ? `<p><strong>Text:</strong> "${text}"</p>` : ''}
+                ${logo ? `<p><strong>Logo:</strong> Included</p>` : ''}
+                ${pattern ? `<p><strong>Pattern:</strong> ${pattern.charAt(0).toUpperCase() + pattern.slice(1)}</p>` : ''}
+                <p><strong>Size:</strong> ${brickSize.value}</p>
+            `;
+        }
+
+        // Send message
+        function sendMessage() {
+            const message = userInput.value.trim();
+            if (!message) return;
+
+            addMessage(message, true);
+            userInput.value = '';
+            
+            generateDesign(message);
+        }
+
+        // Event listeners
+        sendButton.addEventListener('click', sendMessage);
+        userInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                sendMessage();
+            }
+        });
+
+        suggestionChips.forEach(chip => {
+            chip.addEventListener('click', () => {
+                userInput.value = chip.dataset.suggestion;
+                sendMessage();
+            });
+        });
+
+        refineButton.addEventListener('click', () => {
+            addMessage('What would you like to change about the design?', false);
+            userInput.focus();
+        });
+
+        saveButton.addEventListener('click', () => {
+            if (currentDesign) {
+                const currentUser = JSON.parse(localStorage.getItem('currentUser') || 'null');
+                
+                // Save design to user's account if logged in
+                if (currentUser) {
+                    const savedDesigns = JSON.parse(localStorage.getItem('savedDesigns') || '[]');
+                    const designName = prompt('Give your design a name (optional):') || 'Untitled Design';
+                    
+                    const newDesign = {
+                        id: 'DES-' + Date.now(),
+                        userId: currentUser.id,
+                        name: designName,
+                        ...currentDesign,
+                        size: brickSize.value,
+                        createdAt: new Date().toISOString()
+                    };
+                    
+                    savedDesigns.push(newDesign);
+                    localStorage.setItem('savedDesigns', JSON.stringify(savedDesigns));
+                }
+                
+                // Save to cart
+                const cart = JSON.parse(localStorage.getItem('cart')) || [];
+                const newItem = {
+                    ...currentDesign,
+                    size: brickSize.value,
+                    quantity: 1,
+                    price: getPriceForSize(brickSize.value)
+                };
+                cart.push(newItem);
+                localStorage.setItem('cart', JSON.stringify(cart));
+                
+                alert('Design added to cart!' + (currentUser ? ' Design also saved to your account.' : ''));
+                window.location.href = 'cart.html';
+            }
+        });
+
+        function getPriceForSize(size) {
+            const prices = {
+                '1x1': 1.50,
+                '2x2': 2.00,
+                '2x4': 2.50,
+                '4x4': 3.50
+            };
+            return prices[size] || 2.50;
+        }
+
+        resetButton.addEventListener('click', () => {
+            if (confirm('Are you sure you want to reset? This will clear your current design.')) {
+                brickFace.innerHTML = '<div class="brick-placeholder"><p>Your design will appear here</p><span class="brick-icon">🧱</span></div>';
+                brickFace.style.background = '#f0f0f0';
+                brickFace.style.backgroundImage = 'none';
+                brickFace.style.color = '#666';
+                const brickBottom = document.getElementById('brickBottom');
+                if (brickBottom) {
+                    brickBottom.innerHTML = '';
+                    brickBottom.style.backgroundColor = '#d0d0d0';
+                }
+                specsContent.innerHTML = '<p>No design generated yet. Start a conversation with the AI to create your design!</p>';
+                refineButton.disabled = true;
+                saveButton.disabled = true;
+                currentDesign = null;
+                chatMessages.innerHTML = '<div class="message ai-message"><div class="message-content"><strong>AI Assistant:</strong> Hi! I\'m here to help you design your custom LEGO brick. Describe what you\'d like - it could be a logo, text, pattern, or any design idea. For example: "A red LEGO brick with my company logo" or "A blue LEGO brick with white stars".</div></div>';
+            }
+        });
+
+        // Update preview when controls change
+        brickSize.addEventListener('change', () => {
+            if (currentDesign) {
+                updateSpecs('', currentDesign.color, currentDesign.text, currentDesign.pattern, currentDesign.logo);
+            }
+        });
+
+        baseColor.addEventListener('change', (e) => {
+            if (currentDesign) {
+                currentDesign.color = e.target.value;
+                updatePreview(currentDesign.color, currentDesign.text, currentDesign.textColor || '#FFFFFF', currentDesign.pattern, currentDesign.logo, currentDesign.secondaryColor);
+                updateSpecs('', currentDesign.color, currentDesign.text, currentDesign.pattern, currentDesign.logo);
+            }
+        });
+    </script>
+</body>
+</html>
+

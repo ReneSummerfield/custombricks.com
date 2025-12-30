@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CustomBricks.com - Custom LEGO Bricks Made Just For You</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav>
+            <a href="index.html" class="logo">CustomBricks.com</a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="design.html">AI Design</a></li>
+                <li><a href="how-it-works.html">How It Works</a></li>
+                <li><a href="about.html">About</a></li>
+            </ul>
+            <a href="login.html" class="cta-button" id="authButton">Sign In</a>
+            <a href="account.html" class="cta-button" id="accountButton" style="display: none; margin-left: 0.5rem;">My Account</a>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Build Your Dreams, One LEGO Brick at a Time</h1>
+            <p>Create custom LEGO bricks with your own designs, logos, and colors. Perfect for businesses, events, and personal projects.</p>
+            <div class="hero-buttons">
+                <a href="design.html" class="btn-primary">🤖 Design with AI</a>
+                <a href="how-it-works.html" class="btn-secondary">Learn More</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="container">
+            <h2 class="section-title">Why Choose CustomBricks.com?</h2>
+            <div style="text-align: center; margin-bottom: 2rem;">
+                <a href="design.html" class="btn-primary" style="font-size: 1.2rem; padding: 1.2rem 2.5rem;">✨ Try Our AI Design Studio</a>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🎨</div>
+                    <h3>Fully Customizable</h3>
+                    <p>Design your LEGO bricks exactly how you want them. Choose colors, add logos, text, or any design you can imagine.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🏭</div>
+                    <h3>Premium Quality</h3>
+                    <p>We use high-quality materials that are compatible with standard LEGO bricks, ensuring perfect fit and durability.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <h3>Fast Production</h3>
+                    <p>Quick turnaround times without compromising on quality. Get your custom LEGO bricks in 2-3 weeks.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💰</div>
+                    <h3>Competitive Pricing</h3>
+                    <p>Affordable custom LEGO brick solutions for any budget. Volume discounts available for larger orders.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🌍</div>
+                    <h3>Worldwide Shipping</h3>
+                    <p>We ship to customers around the globe. Secure packaging ensures your LEGO bricks arrive safely.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💼</div>
+                    <h3>Business Solutions</h3>
+                    <p>Perfect for corporate gifts, marketing campaigns, trade shows, and promotional items.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <h2>Ready to Create Something Amazing?</h2>
+            <p>Start your custom LEGO brick project today and bring your ideas to life.</p>
+            <a href="design.html" class="btn-primary">Get Started Now</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>CustomBricks.com</h3>
+                <p>Your trusted partner for custom LEGO-compatible bricks. Building dreams, one LEGO brick at a time.</p>
+            </div>
+                <div class="footer-section">
+                <h3>Quick Links</h3>
+                <a href="index.html">Home</a>
+                <a href="design.html">AI Design</a>
+                <a href="how-it-works.html">How It Works</a>
+                <a href="about.html">About</a>
+            </div>
+            <div class="footer-section">
+                <h3>Contact Us</h3>
+                <p>Email: info@custombricks.com</p>
+                <p>Phone: 1-800-CUSTOM-BRICKS</p>
+                <p>Hours: Mon-Fri 9AM-6PM EST</p>
+            </div>
+            <div class="footer-section">
+                <h3>Follow Us</h3>
+                <a href="#">Facebook</a>
+                <a href="#">Instagram</a>
+                <a href="#">Twitter</a>
+                <a href="#">LinkedIn</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 CustomBricks.com. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Check if user is logged in
+        const currentUser = JSON.parse(localStorage.getItem('currentUser') || 'null');
+        const authButton = document.getElementById('authButton');
+        
+        if (currentUser) {
+            authButton.textContent = currentUser.firstName || 'Account';
+            authButton.href = 'account.html';
+            const accountButton = document.getElementById('accountButton');
+            if (accountButton) {
+                accountButton.style.display = 'inline-block';
+            }
+        }
+    </script>
+</body>
+</html>

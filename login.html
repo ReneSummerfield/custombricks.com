@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign In - CustomBricks.com</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav>
+            <a href="index.html" class="logo">CustomBricks.com</a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="design.html">AI Design</a></li>
+                <li><a href="how-it-works.html">How It Works</a></li>
+                <li><a href="about.html">About</a></li>
+            </ul>
+            <a href="cart.html" class="cta-button">Cart</a>
+        </nav>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <h1>Welcome Back</h1>
+        <p>Sign in to your account or create a new one</p>
+    </section>
+
+    <!-- Auth Section -->
+    <section class="products">
+        <div class="container">
+            <div class="auth-container">
+                <!-- Tab Switcher -->
+                <div class="auth-tabs">
+                    <button class="auth-tab active" data-tab="signin">Sign In</button>
+                    <button class="auth-tab" data-tab="signup">Create Account</button>
+                </div>
+
+                <!-- Sign In Form -->
+                <div class="auth-form-container" id="signinForm">
+                    <h2>Sign In</h2>
+                    <p class="auth-subtitle">Sign in to access your designs and orders</p>
+                    <form id="signinFormElement" class="auth-form">
+                        <div class="form-group">
+                            <label for="signinEmail">Email Address *</label>
+                            <input type="email" id="signinEmail" name="email" required placeholder="your@email.com">
+                        </div>
+                        <div class="form-group">
+                            <label for="signinPassword">Password *</label>
+                            <input type="password" id="signinPassword" name="password" required placeholder="Enter your password">
+                            <a href="#" class="forgot-password">Forgot password?</a>
+                        </div>
+                        <div class="form-group checkbox-group">
+                            <input type="checkbox" id="rememberMe" name="remember">
+                            <label for="rememberMe">Remember me</label>
+                        </div>
+                        <button type="submit" class="cta-button" style="width: 100%; padding: 1rem; font-size: 1.1rem;">Sign In</button>
+                    </form>
+                    <div class="auth-divider">
+                        <span>or</span>
+                    </div>
+                    <div class="social-auth">
+                        <button class="social-button google">
+                            <span>🔍</span> Continue with Google
+                        </button>
+                        <button class="social-button facebook">
+                            <span>📘</span> Continue with Facebook
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Sign Up Form -->
+                <div class="auth-form-container" id="signupForm" style="display: none;">
+                    <h2>Create Account</h2>
+                    <p class="auth-subtitle">Join CustomBricks.com and start designing</p>
+                    <form id="signupFormElement" class="auth-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="signupFirstName">First Name *</label>
+                                <input type="text" id="signupFirstName" name="firstName" required placeholder="John">
+                            </div>
+                            <div class="form-group">
+                                <label for="signupLastName">Last Name *</label>
+                                <input type="text" id="signupLastName" name="lastName" required placeholder="Doe">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="signupEmail">Email Address *</label>
+                            <input type="email" id="signupEmail" name="email" required placeholder="your@email.com">
+                        </div>
+                        <div class="form-group">
+                            <label for="signupPassword">Password *</label>
+                            <input type="password" id="signupPassword" name="password" required placeholder="At least 8 characters" minlength="8">
+                            <small class="form-hint">Must be at least 8 characters</small>
+                        </div>
+                        <div class="form-group">
+                            <label for="signupConfirmPassword">Confirm Password *</label>
+                            <input type="password" id="signupConfirmPassword" name="confirmPassword" required placeholder="Confirm your password">
+                        </div>
+                        <div class="form-group checkbox-group">
+                            <input type="checkbox" id="agreeTerms" name="agreeTerms" required>
+                            <label for="agreeTerms">I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a> *</label>
+                        </div>
+                        <div class="form-group checkbox-group">
+                            <input type="checkbox" id="newsletter" name="newsletter">
+                            <label for="newsletter">Subscribe to our newsletter for updates and special offers</label>
+                        </div>
+                        <button type="submit" class="cta-button" style="width: 100%; padding: 1rem; font-size: 1.1rem;">Create Account</button>
+                    </form>
+                    <div class="auth-divider">
+                        <span>or</span>
+                    </div>
+                    <div class="social-auth">
+                        <button class="social-button google">
+                            <span>🔍</span> Continue with Google
+                        </button>
+                        <button class="social-button facebook">
+                            <span>📘</span> Continue with Facebook
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>CustomBricks.com</h3>
+                <p>Your trusted partner for custom LEGO-compatible bricks. Building dreams, one LEGO brick at a time.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <a href="index.html">Home</a>
+                <a href="design.html">AI Design</a>
+                <a href="how-it-works.html">How It Works</a>
+                <a href="about.html">About</a>
+            </div>
+            <div class="footer-section">
+                <h3>Contact Us</h3>
+                <p>Email: info@custombricks.com</p>
+                <p>Phone: 1-800-CUSTOM-BRICKS</p>
+                <p>Hours: Mon-Fri 9AM-6PM EST</p>
+            </div>
+            <div class="footer-section">
+                <h3>Follow Us</h3>
+                <a href="#">Facebook</a>
+                <a href="#">Instagram</a>
+                <a href="#">Twitter</a>
+                <a href="#">LinkedIn</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 CustomBricks.com. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Check if user is already logged in
+        const currentUser = JSON.parse(localStorage.getItem('currentUser') || 'null');
+        if (currentUser) {
+            document.querySelector('.page-header h1').textContent = `Welcome, ${currentUser.firstName || 'User'}!`;
+            document.querySelector('.page-header p').textContent = 'You are already signed in.';
+            document.querySelector('.auth-container').innerHTML = `
+                <div style="padding: 3rem; text-align: center;">
+                    <div style="font-size: 4rem; margin-bottom: 1rem;">👋</div>
+                    <h2 style="color: #333; margin-bottom: 1rem;">You're signed in!</h2>
+                    <p style="color: #666; margin-bottom: 2rem;">Email: ${currentUser.email}</p>
+                    <button onclick="signOut()" class="cta-button" style="padding: 1rem 2rem; font-size: 1.1rem;">Sign Out</button>
+                    <a href="index.html" class="btn-secondary" style="display: inline-block; margin-left: 1rem; padding: 1rem 2rem;">Go to Home</a>
+                </div>
+            `;
+        }
+
+        function signOut() {
+            localStorage.removeItem('currentUser');
+            window.location.reload();
+        }
+
+        // Tab switching
+        const tabs = document.querySelectorAll('.auth-tab');
+        const signinForm = document.getElementById('signinForm');
+        const signupForm = document.getElementById('signupForm');
+
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                const targetTab = tab.dataset.tab;
+                
+                // Update active tab
+                tabs.forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+                
+                // Show/hide forms
+                if (targetTab === 'signin') {
+                    signinForm.style.display = 'block';
+                    signupForm.style.display = 'none';
+                } else {
+                    signinForm.style.display = 'none';
+                    signupForm.style.display = 'block';
+                }
+            });
+        });
+
+        // Sign in form
+        document.getElementById('signinFormElement').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const email = document.getElementById('signinEmail').value;
+            const password = document.getElementById('signinPassword').value;
+            
+            // Simulate login (in real app, this would call an API)
+            const users = JSON.parse(localStorage.getItem('users') || '[]');
+            const user = users.find(u => u.email === email && u.password === password);
+            
+            if (user) {
+                localStorage.setItem('currentUser', JSON.stringify(user));
+                alert('Welcome back! Redirecting...');
+                window.location.href = 'index.html';
+            } else {
+                alert('Invalid email or password. Please try again.');
+            }
+        });
+
+        // Sign up form
+        document.getElementById('signupFormElement').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const firstName = document.getElementById('signupFirstName').value;
+            const lastName = document.getElementById('signupLastName').value;
+            const email = document.getElementById('signupEmail').value;
+            const password = document.getElementById('signupPassword').value;
+            const confirmPassword = document.getElementById('signupConfirmPassword').value;
+            
+            // Validation
+            if (password !== confirmPassword) {
+                alert('Passwords do not match!');
+                return;
+            }
+            
+            if (password.length < 8) {
+                alert('Password must be at least 8 characters long!');
+                return;
+            }
+            
+            // Check if user already exists
+            const users = JSON.parse(localStorage.getItem('users') || '[]');
+            if (users.find(u => u.email === email)) {
+                alert('An account with this email already exists. Please sign in instead.');
+                return;
+            }
+            
+            // Create new user
+            const newUser = {
+                id: Date.now(),
+                firstName,
+                lastName,
+                email,
+                password, // In real app, this would be hashed
+                createdAt: new Date().toISOString()
+            };
+            
+            users.push(newUser);
+            localStorage.setItem('users', JSON.stringify(users));
+            localStorage.setItem('currentUser', JSON.stringify(newUser));
+            
+            alert('Account created successfully! Welcome to CustomBricks.com!');
+            window.location.href = 'index.html';
+        });
+
+        // Social auth buttons
+        document.querySelectorAll('.social-button').forEach(button => {
+            button.addEventListener('click', () => {
+                alert('Social authentication would be implemented here. For now, please use email sign up.');
+            });
+        });
+
+        // Password confirmation validation
+        document.getElementById('signupConfirmPassword').addEventListener('input', (e) => {
+            const password = document.getElementById('signupPassword').value;
+            const confirmPassword = e.target.value;
+            
+            if (confirmPassword && password !== confirmPassword) {
+                e.target.setCustomValidity('Passwords do not match');
+            } else {
+                e.target.setCustomValidity('');
+            }
+        });
+    </script>
+</body>
+</html>
+
